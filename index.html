@@ -3,59 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <title>Academic Misconduct Sanction Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
-    body { font-family: Arial, sans-serif; margin: 20px; max-width: 700px; }
-    fieldset { margin-bottom: 15px; }
-    label { display: block; margin: 4px 0; }
-    .result { margin-top: 15px; padding: 10px; border: 1px solid #ccc; }
-    .result strong { font-size: 1.1em; }
+    body { font-family: Arial, sans-serif; }
+    fieldset { margin-bottom: 1rem; }
+    label { display: block; margin: 0.25rem 0; }
   </style>
 </head>
 <body>
 
-<h1>Sanction Calculator</h1>
-<p><strong>Formula:</strong> Infraction Type + Stage + Value of Assignment + (Credits × 3)</p>
+<div class="container my-4">
+  <h1 class="mb-2">Sanction Calculator</h1>
+  <p class="text-muted"><strong>Formula:</strong> Infraction Type + Stage + Value of Assignment + (Credits × 3)</p>
 
-<form id="sanctionForm" onsubmit="event.preventDefault(); calculateSanction();">
+  <div class="row g-4 align-items-start">
+    <!-- Calculator column -->
+    <div class="col-md-5">
+      <h2 class="h4 mb-3">Calculate sanction</h2>
+      <form id="sanctionForm" onsubmit="event.preventDefault(); calculateSanction();" class="border rounded p-3 bg-light">
+        <fieldset>
+          <legend class="h6">Infraction Type</legend>
+          <label><input type="radio" name="infraction" value="25" checked> Basic violations (25)</label>
+          <label><input type="radio" name="infraction" value="50"> Limited plagiarism (50)</label>
+          <label><input type="radio" name="infraction" value="125"> Extensive plagiarism (125)</label>
+          <label><input type="radio" name="infraction" value="125"> Collusion (125)</label>
+          <label><input type="radio" name="infraction" value="125"> Falsification / fabrication (125)</label>
+          <label><input type="radio" name="infraction" value="175"> Exam cheating (175)</label>
+          <label><input type="radio" name="infraction" value="225"> Fraud / impersonation (225)</label>
+          <label><input type="radio" name="infraction" value="225"> Contract cheating (225)</label>
+        </fieldset>
 
-  <fieldset>
-    <legend>Infraction Type</legend>
-    <label><input type="radio" name="infraction" value="25" checked> Basic violations (25)</label>
-    <label><input type="radio" name="infraction" value="50"> Limited plagiarism (50)</label>
-    <label><input type="radio" name="infraction" value="125"> Extensive plagiarism (125)</label>
-    <label><input type="radio" name="infraction" value="125"> Collusion (125)</label>
-    <label><input type="radio" name="infraction" value="125"> Falsification / fabrication (125)</label>
-    <label><input type="radio" name="infraction" value="175"> Exam cheating (175)</label>
-    <label><input type="radio" name="infraction" value="225"> Fraud / impersonation (225)</label>
-    <label><input type="radio" name="infraction" value="225"> Contract cheating (225)</label>
-  </fieldset>
+        <fieldset>
+          <legend class="h6">Stage</legend>
+          <label><input type="radio" name="stage" value="25" checked> Non-award (25)</label>
+          <label><input type="radio" name="stage" value="40"> Award (40)</label>
+        </fieldset>
 
-  <fieldset>
-    <legend>Stage</legend>
-    <label><input type="radio" name="stage" value="25" checked> Non-award (25)</label>
-    <label><input type="radio" name="stage" value="40"> Award (40)</label>
-  </fieldset>
+        <fieldset>
+          <legend class="h6">Value of Assignment</legend>
+          <label><input type="radio" name="value" value="25" checked> &lt;25% (25)</label>
+          <label><input type="radio" name="value" value="50"> 25–50% (50)</label>
+          <label><input type="radio" name="value" value="75"> &gt;50% (75)</label>
+        </fieldset>
 
-  <fieldset>
-    <legend>Value of Assignment</legend>
-    <label><input type="radio" name="value" value="25" checked> &lt;25% (25)</label>
-    <label><input type="radio" name="value" value="50"> 25–50% (50)</label>
-    <label><input type="radio" name="value" value="75"> &gt;50% (75)</label>
-  </fieldset>
+        <fieldset>
+          <legend class="h6">Module Credits</legend>
+          <label>
+            Credits:
+            <input type="number" id="credits" value="5" min="0" step="1" class="form-control d-inline-block w-50">
+            <small class="text-muted">(used in Credits × 3)</small>
+          </label>
+        </fieldset>
 
-  <fieldset>
-    <legend>Module Credits</legend>
-    <label>
-      Credits:
-      <input type="number" id="credits" value="5" min="0" step="1">
-      (used in Credits × 3)
-    </label>
-  </fieldset>
+        <button type="submit" class="btn btn-primary w-100">Calculate Sanction</button>
+      </form>
 
-  <button type="submit">Calculate Sanction</button>
-</form>
+      <!-- Result directly under calculator -->
+      <div id="result" class="alert alert-info mt-3 d-none"></div>
+    </div>
 
-<div id="result" class="result" style="display:none;"></div>
+    <!-- Types / descriptions column -->
+    <div class="col-md-7">
+      <h2 class="h4">Type of concern descriptions</h2>
+      <p class="mb-3">The following table outlines the different types of concerns and provides example descriptions for each category.</p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 20%;">Type of concern</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Basic violations</strong></td>
+              <td>Include, but are not limited to, submitting a limited portion of the same material more than once without prior authorisation; giving your own academic work to others even when doing so was not explicitly prohibited; attendance/participation points misrepresentation; violation of instructor policies if behaviour not listed elsewhere in the guidelines; poor academic writing skill e.g., poor referencing or the passing off of somebody else's ideas as if originally discovered by the learner, or small errors made through carelessness or misunderstanding.</td>
+            </tr>
+            <tr>
+              <td><strong>Limited plagiarism</strong></td>
+              <td>Includes, but is not limited to, presenting work / ideas taken from other sources without proper acknowledgement. Paraphrasing from sources without attribution; verbatim copying from sources without attribution when what was copied was not a critical aspect (key, central ideas) of the assessment and impacted less than 30% of the assessment; looking online for a solution to an assessment and copying part of that solution/answer. Spurious referencing impacting less than 30% of the assessment would fall under this category. Self-plagiarism could also fall into this category.</td>
+            </tr>
+            <tr>
+              <td><strong>Extensive plagiarism</strong></td>
+              <td>Includes, but is not limited to, plagiarism when the aspects copied are critical aspects of the assessment and/or constitute more than 30% of the assessment or impact the integrity of more than 30% of the assessment thus requiring a new assessment; extensively copying from another learner’s assessment without acknowledgment of their contribution; spurious referencing impacting more than 30% of the assessment would fall under this category. Mosaic copying/ scaffolding/ substantial similarity: An unoriginal piece of writing composed of acknowledged or unacknowledged extracts from several different sources. Where the key points and structure of another person’s work have been used as a scaffold (framework) for your own work, without acknowledging the source. This is plagiarism. Self-plagiarism that constitutes more than 30% of the assessment would also fall into this category.</td>
+            </tr>
+            <tr>
+              <td><strong>Collusion</strong></td>
+              <td>Undisclosed collaboration between two or more people on an assessment or task, which was supposed to be completed individually when clear information was provided to students. Collusion includes inappropriate or unauthorised collaboration by two or more people in the production and submission of assessment task; learners providing their work to another learner before the submission deadline, or for the purpose of the other learner’s plagiarism at any time. Allowing another (e.g., friend / relative /peer / tutor) to write / translate / significantly edit one's assessment without acknowledging that help.</td>
+            </tr>
+            <tr>
+              <td><strong>Falsification / Fabrication</strong></td>
+              <td>Includes, but is not limited to, altering a graded assessment provided by another person and submitting for re-grade; fabricating data for a lab or research assessment; submitting data you didn't yourself collect; lying/giving a false excuse to miss or receive unfair accommodation on an assessment. Types of major misconduct in an education, research or scholarship setting: forging educational, research or scholarship content, images, data, equipment or processes so that they are inaccurately represented. Fabrication in the context of research means making up data, experiments, or other significant information in proposing, conducting or reporting research.</td>
+            </tr>
+            <tr>
+              <td><strong>Exam Cheating (including online and in class exams)</strong></td>
+              <td>Action or behaviour that violates rules in an attempt to give one learner an unfair advantage over another. Exam cheating includes, but is not limited to, copying from another person or allowing another person to copy during an examination; having an unapproved aid directly related to the exam (e.g., ‘cheat sheets’; course-related notes; textbook; whether electronically or hard copy); having ubiquitous smart technology (e.g., mobile phone, smart watch) accessible during an exam.</td>
+            </tr>
+            <tr>
+              <td><strong>Fraud / Impersonation</strong></td>
+              <td>Actions that are intended to deceive for unfair advantage by violating academic regulations. Using intentional deception to gain academic credit. Fraud includes some of the most egregious violations – e.g. stealing or fraudulently obtaining answers to an assessment prompt/exam before submitting the assessment for grading; changing/helping to change any recorded assessment or course grade on an instructor's or university record; illicitly obtaining an assessment completed by another (without their knowledge) and submitting it (in part or whole) as one's own; submitting fake or false documents (e.g. medical notes).</td>
+            </tr>
+            <tr>
+              <td><strong>Contract Cheating</strong></td>
+              <td>Form of academic misconduct when a person uses an undeclared and/or unauthorised third party, online or directly, to assist them to produce work for academic credit or progression, whether or not payment or other favour is involved. Contract cheating is any behaviour whereby a learner arranges to have another person or entity (‘the provider’) complete (in part or total) an assessment (e.g. exam, test, quiz, assessment, paper, project, problems) for the learner. If the provider is also a student, both students are in violation.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 function calculateSanction() {
@@ -78,7 +135,7 @@ function calculateSanction() {
   }
 
   const resultDiv = document.getElementById('result');
-  resultDiv.style.display = 'block';
+  resultDiv.classList.remove('d-none');
   resultDiv.innerHTML =
     `<strong>Total Points:</strong> ${totalPoints}<br>` +
     `<strong>Sanction Level:</strong> Level ${level} (0–99: L1, 100–199: L2, 200–299: L3, 300+: L4)`;
