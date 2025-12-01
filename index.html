@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Academic Misconduct Sanction Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; max-width: 700px; }
+    fieldset { margin-bottom: 15px; }
+    label { display: block; margin: 4px 0; }
+    .result { margin-top: 15px; padding: 10px; border: 1px solid #ccc; }
+    .result strong { font-size: 1.1em; }
+  </style>
+</head>
+<body>
+
+<h1>Sanction Calculator</h1>
+<p><strong>Formula:</strong> Infraction Type + Stage + Value of Assignment + (Credits × 3)</p>
+
+<form id="sanctionForm" onsubmit="event.preventDefault(); calculateSanction();">
+
+  <fieldset>
+    <legend>Infraction Type</legend>
+    <label><input type="radio" name="infraction" value="25" checked> Basic violations (25)</label>
+    <label><input type="radio" name="infraction" value="50"> Limited plagiarism (50)</label>
+    <label><input type="radio" name="infraction" value="125"> Extensive plagiarism (125)</label>
+    <label><input type="radio" name="infraction" value="125"> Collusion (125)</label>
+    <label><input type="radio" name="infraction" value="125"> Falsification / fabrication (125)</label>
+    <label><input type="radio" name="infraction" value="175"> Exam cheating (175)</label>
+    <label><input type="radio" name="infraction" value="225"> Fraud / impersonation (225)</label>
+    <label><input type="radio" name="infraction" value="225"> Contract cheating (225)</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Stage</legend>
+    <label><input type="radio" name="stage" value="25" checked> Non-award (25)</label>
+    <label><input type="radio" name="stage" value="40"> Award (40)</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Value of Assignment</legend>
+    <label><input type="radio" name="value" value="25" checked> &lt;25% (25)</label>
+    <label><input type="radio" name="value" value="50"> 25–50% (50)</label>
+    <label><input type="radio" name="value" value="75"> &gt;50% (75)</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Module Credits</legend>
+    <label>
+      Credits:
+      <input type="number" id="credits" value="5" min="0" step="1">
+      (used in Credits × 3)
+    </label>
+  </fieldset>
+
+  <button type="submit">Calculate Sanction</button>
+</form>
+
+<div id="result" class="result" style="display:none;"></div>
+
+<script>
+function calculateSanction() {
+  const infraction = Number(document.querySelector('input[name="infraction"]:checked').value);
+  const stage = Number(document.querySelector('input[name="stage"]:checked').value);
+  const value = Number(document.querySelector('input[name="value"]:checked').value);
+  const credits = Number(document.getElementById('credits').value) || 0;
+
+  const totalPoints = infraction + stage + value + (credits * 3);
+
+  let level;
+  if (totalPoints <= 99) {
+    level = 1;
+  } else if (totalPoints <= 199) {
+    level = 2;
+  } else if (totalPoints <= 299) {
+    level = 3;
+  } else {
+    level = 4;
+  }
+
+  const resultDiv = document.getElementById('result');
+  resultDiv.style.display = 'block';
+  resultDiv.innerHTML =
+    `<strong>Total Points:</strong> ${totalPoints}<br>` +
+    `<strong>Sanction Level:</strong> Level ${level} (0–99: L1, 100–199: L2, 200–299: L3, 300+: L4)`;
+}
+</script>
+
+</body>
+</html>
