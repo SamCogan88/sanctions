@@ -14,7 +14,87 @@
 
 <div class="container my-4">
   <h1 class="mb-2">Sanction Calculator</h1>
-  <p class="text-muted"><strong>Formula:</strong> Infraction Type + Stage + Value of Assignment + (Credits × 3)</p>
+  <p class="text-muted"><strong>Formula:</strong> Infraction Type + Stage + Value of Assignment + (Credits × Multiplier)</p>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 mb-0">Scoring settings</h2>
+      <div class="btn-group btn-group-sm" role="group">
+        <button type="button" class="btn btn-primary" data-preset="revised" onclick="applyPreset('revised')">Revised defaults</button>
+        <button type="button" class="btn btn-outline-secondary" data-preset="original" onclick="applyPreset('original')">Original defaults</button>
+      </div>
+    </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <h3 class="h6">Infraction type (points)</h3>
+          <div class="mb-2">
+            <label class="form-label">Basic violations</label>
+            <input type="number" id="inf_basic" class="form-control form-control-sm" value="0">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Limited plagiarism</label>
+            <input type="number" id="inf_limited" class="form-control form-control-sm" value="115">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Extensive plagiarism</label>
+            <input type="number" id="inf_extensive" class="form-control form-control-sm" value="230">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Collusion</label>
+            <input type="number" id="inf_collusion" class="form-control form-control-sm" value="210">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Falsification / fabrication</label>
+            <input type="number" id="inf_falsification" class="form-control form-control-sm" value="265">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Exam cheating</label>
+            <input type="number" id="inf_exam" class="form-control form-control-sm" value="265">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Fraud / impersonation</label>
+            <input type="number" id="inf_fraud" class="form-control form-control-sm" value="265">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Contract cheating</label>
+            <input type="number" id="inf_contract" class="form-control form-control-sm" value="265">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6">Stage & credits</h3>
+          <div class="mb-2">
+            <label class="form-label">Non-award stage</label>
+            <input type="number" id="stage_nonaward" class="form-control form-control-sm" value="0">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Award stage</label>
+            <input type="number" id="stage_award" class="form-control form-control-sm" value="0">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Credits multiplier</label>
+            <input type="number" id="credits_multiplier" class="form-control form-control-sm" value="3" step="0.5">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6">Value of assignment (points)</h3>
+          <div class="mb-2">
+            <label class="form-label">&lt;25% of module</label>
+            <input type="number" id="value_lt25" class="form-control form-control-sm" value="20">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">25–50% of module</label>
+            <input type="number" id="value_25to50" class="form-control form-control-sm" value="40">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">&gt;50% of module</label>
+            <input type="number" id="value_gt50" class="form-control form-control-sm" value="60">
+          </div>
+        </div>
+      </div>
+      <p class="small text-muted mt-2 mb-0">Adjust these values to experiment with different scoring models. Changes apply immediately to the calculator below.</p>
+    </div>
+  </div>
 
   <div class="row g-4 align-items-start">
     <!-- Calculator column -->
@@ -23,27 +103,27 @@
       <form id="sanctionForm" onsubmit="event.preventDefault(); calculateSanction();" class="border rounded p-3 bg-light">
         <fieldset>
           <legend class="h6">Infraction Type</legend>
-          <label><input type="radio" name="infraction" value="25" checked> Basic violations (25)</label>
-          <label><input type="radio" name="infraction" value="50"> Limited plagiarism (50)</label>
-          <label><input type="radio" name="infraction" value="125"> Extensive plagiarism (125)</label>
-          <label><input type="radio" name="infraction" value="125"> Collusion (125)</label>
-          <label><input type="radio" name="infraction" value="125"> Falsification / fabrication (125)</label>
-          <label><input type="radio" name="infraction" value="175"> Exam cheating (175)</label>
-          <label><input type="radio" name="infraction" value="225"> Fraud / impersonation (225)</label>
-          <label><input type="radio" name="infraction" value="225"> Contract cheating (225)</label>
+          <label><input type="radio" name="infraction" value="basic" checked> Basic violations</label>
+          <label><input type="radio" name="infraction" value="limited"> Limited plagiarism</label>
+          <label><input type="radio" name="infraction" value="extensive"> Extensive plagiarism</label>
+          <label><input type="radio" name="infraction" value="collusion"> Collusion</label>
+          <label><input type="radio" name="infraction" value="falsification"> Falsification / fabrication</label>
+          <label><input type="radio" name="infraction" value="exam"> Exam cheating</label>
+          <label><input type="radio" name="infraction" value="fraud"> Fraud / impersonation</label>
+          <label><input type="radio" name="infraction" value="contract"> Contract cheating</label>
         </fieldset>
 
         <fieldset>
           <legend class="h6">Stage</legend>
-          <label><input type="radio" name="stage" value="25" checked> Non-award (25)</label>
-          <label><input type="radio" name="stage" value="40"> Award (40)</label>
+          <label><input type="radio" name="stage" value="nonaward" checked> Non-award</label>
+          <label><input type="radio" name="stage" value="award"> Award</label>
         </fieldset>
 
         <fieldset>
           <legend class="h6">Value of Assignment</legend>
-          <label><input type="radio" name="value" value="25" checked> &lt;25% (25)</label>
-          <label><input type="radio" name="value" value="50"> 25–50% (50)</label>
-          <label><input type="radio" name="value" value="75"> &gt;50% (75)</label>
+          <label><input type="radio" name="value" value="lt25" checked> &lt;25%</label>
+          <label><input type="radio" name="value" value="25to50"> 25–50%</label>
+          <label><input type="radio" name="value" value="gt50"> &gt;50%</label>
         </fieldset>
 
         <fieldset>
@@ -51,7 +131,7 @@
           <label>
             Credits:
             <input type="number" id="credits" value="5" min="0" step="1" class="form-control d-inline-block w-50">
-            <small class="text-muted">(used in Credits × 3)</small>
+            <small class="text-muted">(uses the multiplier set in "Scoring settings" above)</small>
           </label>
         </fieldset>
 
@@ -115,13 +195,133 @@
 </div>
 
 <script>
+const presets = {
+  original: {
+    infraction: {
+      basic: 25,
+      limited: 50,
+      extensive: 125,
+      collusion: 125,
+      falsification: 125,
+      exam: 175,
+      fraud: 225,
+      contract: 225
+    },
+    stage: {
+      nonaward: 25,
+      award: 40
+    },
+    value: {
+      lt25: 25,
+      mid25to50: 50,
+      gt50: 75
+    },
+    creditsMultiplier: 3
+  },
+  revised: {
+    infraction: {
+      basic: 0,
+      limited: 115,
+      extensive: 230,
+      collusion: 210,
+      falsification: 265,
+      exam: 265,
+      fraud: 265,
+      contract: 265
+    },
+    stage: {
+      nonaward: 0,
+      award: 0
+    },
+    value: {
+      lt25: 20,
+      mid25to50: 40,
+      gt50: 60
+    },
+    creditsMultiplier: 3
+  }
+};
+
+function applyPreset(presetName) {
+  const preset = presets[presetName];
+  if (!preset) return;
+
+  document.getElementById('inf_basic').value = preset.infraction.basic;
+  document.getElementById('inf_limited').value = preset.infraction.limited;
+  document.getElementById('inf_extensive').value = preset.infraction.extensive;
+  document.getElementById('inf_collusion').value = preset.infraction.collusion;
+  document.getElementById('inf_falsification').value = preset.infraction.falsification;
+  document.getElementById('inf_exam').value = preset.infraction.exam;
+  document.getElementById('inf_fraud').value = preset.infraction.fraud;
+  document.getElementById('inf_contract').value = preset.infraction.contract;
+
+  document.getElementById('stage_nonaward').value = preset.stage.nonaward;
+  document.getElementById('stage_award').value = preset.stage.award;
+
+  document.getElementById('value_lt25').value = preset.value.lt25;
+  document.getElementById('value_25to50').value = preset.value.mid25to50;
+  document.getElementById('value_gt50').value = preset.value.gt50;
+
+  document.getElementById('credits_multiplier').value = preset.creditsMultiplier;
+
+  const buttons = document.querySelectorAll('[data-preset]');
+  buttons.forEach(btn => {
+    if (btn.getAttribute('data-preset') === presetName) {
+      btn.classList.add('btn-primary');
+      btn.classList.remove('btn-outline-secondary');
+    } else {
+      btn.classList.remove('btn-primary');
+      btn.classList.add('btn-outline-secondary');
+    }
+  });
+}
+
+function getConfig() {
+  return {
+    infraction: {
+      basic: Number(document.getElementById('inf_basic').value) || 0,
+      limited: Number(document.getElementById('inf_limited').value) || 0,
+      extensive: Number(document.getElementById('inf_extensive').value) || 0,
+      collusion: Number(document.getElementById('inf_collusion').value) || 0,
+      falsification: Number(document.getElementById('inf_falsification').value) || 0,
+      exam: Number(document.getElementById('inf_exam').value) || 0,
+      fraud: Number(document.getElementById('inf_fraud').value) || 0,
+      contract: Number(document.getElementById('inf_contract').value) || 0
+    },
+    stage: {
+      nonaward: Number(document.getElementById('stage_nonaward').value) || 0,
+      award: Number(document.getElementById('stage_award').value) || 0
+    },
+    value: {
+      lt25: Number(document.getElementById('value_lt25').value) || 0,
+      mid25to50: Number(document.getElementById('value_25to50').value) || 0,
+      gt50: Number(document.getElementById('value_gt50').value) || 0
+    },
+    creditsMultiplier: Number(document.getElementById('credits_multiplier').value) || 0
+  };
+}
+
 function calculateSanction() {
-  const infraction = Number(document.querySelector('input[name="infraction"]:checked').value);
-  const stage = Number(document.querySelector('input[name="stage"]:checked').value);
-  const value = Number(document.querySelector('input[name="value"]:checked').value);
+  const config = getConfig();
+
+  const infKey = document.querySelector('input[name="infraction"]:checked').value;
+  const stageKey = document.querySelector('input[name="stage"]:checked').value;
+  const valueKey = document.querySelector('input[name="value"]:checked').value;
   const credits = Number(document.getElementById('credits').value) || 0;
 
-  const totalPoints = infraction + stage + value + (credits * 3);
+  const infraction = config.infraction[infKey] ?? 0;
+  const stage = config.stage[stageKey] ?? 0;
+
+  let valuePoints;
+  if (valueKey === 'lt25') {
+    valuePoints = config.value.lt25;
+  } else if (valueKey === '25to50') {
+    valuePoints = config.value.mid25to50;
+  } else {
+    valuePoints = config.value.gt50;
+  }
+
+  const totalPoints = infraction + stage + valuePoints + (credits * config.creditsMultiplier);
 
   let level;
   if (totalPoints <= 99) {
@@ -140,6 +340,10 @@ function calculateSanction() {
     `<strong>Total Points:</strong> ${totalPoints}<br>` +
     `<strong>Sanction Level:</strong> Level ${level} (0–99: L1, 100–199: L2, 200–299: L3, 300+: L4)`;
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+  applyPreset('revised');
+});
 </script>
 
 </body>
